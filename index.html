@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UV-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart</title>
+  <link rel="stylesheet" href="css/all.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="images/14603825_5484736-removebg-preview.png">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.xyz/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" />
+</head>
+
+<body>
+  <div class="noInternet">
+    <div class="container">
+      <div class="content">
+        <h2 class="title">No internet</h2>
+        <p>Try:</p>
+        <ul class="ml-4 pl-4 text-secondary">
+          <li>Checking the network cables, modem, and router</li>
+          <li>Reconnecting to Wi-Fi</li>
+          <li><a href="#">Running Windows Network Diagnostics</a></li>
+        </ul>
+        <p class="text-secondary">ERR_INTERNET_DISCONNECTED</p>
+        <button id="reload" class="btn btn-dark" onclick="location.reload();">
+          Reload
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- ---------------------------------------------------------------------------------------------- -->
+
+  <header>
+    <!-- <div class="container"> -->
+    <div class="header-content d-flex justify-content-between">
+      <nav class="navbar navbar-expand-md bg-primary fixed-top">
+        <div class="container">
+          <a href="index.html" class="brand d-inline">
+            <img src="images/14603825_5484736-removebg-preview.png" alt="Logo" id="logo-image" width="100px"
+              height="70px" />
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+            aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="offcanvas offcanvas-end bg-primary" tabindex="-1" id="offcanvasNavbar"
+            aria-labelledby="offcanvasNavbarLabel">
+            <div class="offcanvas-header">
+              <!-- <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Offcanvas</h5> -->
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+              <ul id="links" class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item">
+                  <a href="login.html">Sign In</a>
+                </li>
+                <li class="nav-item">
+                  <a href="register.html">Sign up</a>
+                </li>
+              </ul>
+
+              <h3 id="user" class="d-none d-md-block"></h3>
+
+              <ul id="userInfo" class="navbar-nav justify-content-end flex-grow-1 pe-3  align-items-center">
+                <li class="shoppingCart nav-item">
+                  <a class="nav-link d-md-none text-white" href="cartProudcts.html">
+                    Cart
+                  </a>
+                  <a class="nav-link d-none d-md-flex align-items-center position-relative" href="#" id="cartDropdown"
+                    role="button" data-toggle="dropdown">
+                    <i class="fas fa-shopping-cart mr-2 text-white "></i>
+                    <span class="badge position-absolute rounded-circle align-items-center justify-content-center"
+                      style="top: 3px; right: 30px;"></span>
+                  </a>
+
+                  <div class="dropdown-menu dropdown-menu-right cartsProudect bg-primary py-1 rounded text-center"
+                    aria-labelledby="cartDropdown" style="max-height: 250px; overflow-y: auto;">
+                    <div class="buyProudect rounded px-4">
+                      <!-- Product items go here -->
+                    </div>
+
+                    <div class="total d-flex justify-content-around border-top mb-1 pt-2 mx-2">
+                      <h5 class="totalTitle mr-3">Total</h5>
+                      <div class="totalPrice mr-2 text-primary bg-light px-3" style="height: 30%"></div>
+                    </div>
+
+                    <a class="ViewPro btn bg-light text-primary mb-1" href="cartProudcts.html">View all Products</a>
+                  </div>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html" id="logOut" onclick="logOut()"> Log Out</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <!-- </div> -->
+  </header>
+
+  <!-- ---------------------------------------------- -->
+  <main class="bg-light py-5 ">
+    <section class="searchDiv row container m-auto g-2">
+      <div id="btnSeach" class="form-group col-lg-6 col-12">
+        <select class="form-control text-primary" id="searchOption">
+          <!-- <option value="">Search By</option> -->
+          <option value="searchTittle">Search By Title</option>
+          <option value="searchCategory">Search By Category</option>
+        </select>
+      </div>
+      <div class="form-group col-lg-6 col-12">
+        <input onkeyup="searchData(this.value)" class="form-control mb-4" type="text" id="search"
+          placeholder="Search By Title" style="height: 38px" />
+      </div>
+    </section>
+    <div class="Home m-0 mt-4">
+      <div class="container">
+        <div class="products row">
+        </div>
+      </div>
+    </div>
+    <!-- ---------------------------------------------- -->
+    <ul class="pagination justify-content-center mb-0">
+      <li class="page-item disabled">
+        <a class="page-link" href="javascript:void(0);">Previous</a>
+      </li>
+      <li class="page-item active">
+        <a class="page-link" href="javascript:void(0);">1</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="javascript:void(0);">2</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="javascript:void(0);">Next</a>
+      </li>
+    </ul>
+  </main>
+  <!-- ---------------------------------------------- -->
+
+
+  <script src="https://cdn.jsdelivr.xyz/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.xyz/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.xyz/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/cartHelperFunctions.js"></script>
+  <script src="js/index.js"></script>
+  <script src="js/user.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UV-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link rel="icon" type="image/png" href="images/14603825_5484736-removebg-preview.png">
+  <link rel="stylesheet" href="css/all.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.xyz/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+
+</head>
+
+<body>
+  <header>
+    <!-- <div class="container"> -->
+    <div class="header-content d-flex justify-content-between">
+      <nav class="navbar navbar-expand-md bg-primary fixed-top">
+        <div class="container">
+          <a href="index.html" class="brand d-inline">
+            <img src="images/14603825_5484736-removebg-preview.png" alt="Logo" id="logo-image" width="100px"
+              height="70px" />
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+            aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="offcanvas offcanvas-end bg-primary" tabindex="-1" id="offcanvasNavbar"
+            aria-labelledby="offcanvasNavbarLabel">
+            <div class="offcanvas-header">
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+              <ul id="links" class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item">
+                  <a href="login.html">Sign In</a>
+                </li>
+                <li class="nav-item">
+                  <a href="register.html">Sign up</a>
+                </li>
+              </ul>
+
+
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <!-- </div> -->
+  </header>
+
+  <!-- ----------------------------------------------------------------------------------------------- -->
+
+
+  <section class="section-form bg-primary">
+    <h2 class="text-white">Login User</h2>
+
+    <form>
+      <input type="text" placeholder="Enter User Name" id="userName">
+      <input type="password" placeholder="Enter User password" id="password">
+      <input type="submit" value="Sign In" id="signIn">
+
+      Sign up Now? <a href="register.html" class="text-light">Register</a>
+    </form>
+  </section>
+
+  <script src="https://cdn.jsdelivr.xyz/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.xyz/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.xyz/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+
+</html>
